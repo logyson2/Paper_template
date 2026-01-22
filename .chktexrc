@@ -1,0 +1,8 @@
+# ChkTeX configuration file
+# Disable warning 24 (spacing after labels)
+# This warning is overly strict for modern LaTeX practices
+CmdLine
+{
+    -n24
+    -n19
+}

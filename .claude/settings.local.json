@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdflatex:*)",
+      "Bash(bibtex:*)",
+      "Bash(chktex:*)",
+      "Bash(for f in sections/*.tex)",
+      "Bash(do sed -i 's/\\\\s\\\\+$//' \"$f\")",
+      "Bash(done)",
+      "Bash(pandoc:*)",
+      "Bash(chmod:*)"
+    ]
+  }
+}

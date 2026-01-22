@@ -1,0 +1,36 @@
+% !TEX program = xelatex
+% XeLaTeX compiler (required for Korean fonts)
+
+% Main document
+\documentclass[11pt,a4paper]{article}
+
+% Include custom macros
+\input{macros}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{hyperref}
+
+\title{Your Paper Title}
+\author{Author Names}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-relatedwork}
+\input{sections/03-methods}
+\input{sections/04-experiments}
+\input{sections/05-results}
+\input{sections/06-discussion}
+\input{sections/07-conclusion}
+
+% Bibliography - compatible with EndNote BibTeX export
+\bibliographystyle{plain}  % Options: plain, abbrv, alpha, unsrt, ieeetr
+\bibliography{endnote/references}  % Path to references.bib (without .bib extension)
+
+\end{document}

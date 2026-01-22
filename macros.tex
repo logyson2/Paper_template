@@ -1,0 +1,25 @@
+% !TEX root = main.tex
+% Custom macros and commands
+
+%=============================================================================
+% LANGUAGE SETTING - Choose one:
+%=============================================================================
+\input{config/lang-ko}    % Korean (requires XeLaTeX)
+%\input{config/lang-en}   % English (works with pdfLaTeX or XeLaTeX)
+%=============================================================================
+
+% Math packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage{silence}
+\WarningFilter{latexfont}{Font shape}
+\WarningFilter{latexfont}{Some font shapes}
+
+% Math macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmin}{\operatorname{argmin}}
+\newcommand{\argmax}{\operatorname{argmax}}
+
+% Add your custom macros here

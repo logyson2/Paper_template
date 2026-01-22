@@ -1,0 +1,16 @@
+% Korean language configuration
+% Use with XeLaTeX compiler
+
+\usepackage{kotex}
+\usepackage{fontspec}
+
+% Korean font settings
+\suppressfontnotfounderror=1
+\IfFontExistsTF{NanumMyeongjo}{%
+  \setmainfont{NanumMyeongjo}
+  \setsansfont{NanumGothic}
+}{%
+  \typeout{Nanum fonts not found. Using Malgun Gothic.}
+  \setmainfont{Malgun Gothic}
+  \setsansfont{Malgun Gothic}
+}
