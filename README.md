@@ -456,22 +456,12 @@ Figure~\ref{fig:overview}에서...
 
 이 템플릿을 복사해서 새 논문 프로젝트를 시작하는 방법입니다.
 
-### 방법 1: Git Archive (권장)
-
 ```powershell
 cd template
 git archive --format=zip HEAD -o "..\새프로젝트명.zip"
 ```
-그 후 압축 해제하여 사용
 
-### 방법 2: PowerShell 직접 복사
-
-```powershell
-Copy-Item ".\template\*" `
-  ".\새프로젝트명" `
-  -Recurse -Force `
-  -Exclude "*.aux","*.log","*.out","*.fls","*.fdb_latexmk","*.synctex.gz","*.bbl","*.blg","main.pdf","nul"
-```
+압축 해제 후 사용하면 됩니다. (빌드 파일, `.git` 폴더 자동 제외)
 
 ### 복사 후 할 일
 
@@ -483,21 +473,11 @@ Copy-Item ".\template\*" `
 
 ## 🤝 동료에게 공유하기
 
-이 템플릿을 동료에게 배포할 때:
+```powershell
+git archive --format=zip HEAD -o template.zip
+```
 
-1. **Git Archive로 압축**
-   ```powershell
-   git archive --format=zip HEAD -o template.zip
-   ```
-
-2. **필수 안내 사항**
-   - `README.md` (이 파일) 먼저 읽기
-   - `GUIDE.md` 상세 가이드 참조
-   - LaTeX 배포판 설치 필수
-
-3. **예제 포함 버전**
-   - `sections/` 폴더에 샘플 내용이 이미 있음
-   - 바로 컴파일해서 결과를 확인할 수 있음
+이 zip 파일을 전달하세요. `README.md`와 `GUIDE.md` 읽으면 바로 사용 가능합니다.
 
 ---
 
