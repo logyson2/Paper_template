@@ -35,3 +35,9 @@ main.docx
 # OS files
 .DS_Store
 Thumbs.db
+
+# EndNote files (keep only .bib for template)
+*.enl
+*.Data/
+endnote/*.enl
+endnote/*.Data/
