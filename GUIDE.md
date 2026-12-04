@@ -112,61 +112,35 @@ sudo pacman -S texlive-most
 ### 2.1 각 파일의 역할
 
 ```
-template/
-├── main.tex              ← [핵심] 여기서 컴파일, 문서 구조 정의
-├── macros.tex            ← [설정] 패키지/매크로/스타일 설정
-├── references.bib        ← [참고문헌] EndNote에서 export
-├── sections/             ← [본문] 실제 내용 작성하는 곳
-│   ├── 00-abstract.tex
-│   ├── 01-introduction.tex
-│   ├── 02-relatedwork.tex
-│   ├── 03-methods.tex
-│   ├── 04-experiments.tex
-│   ├── 05-results.tex
-│   ├── 06-discussion.tex
-│   └── 07-conclusion.tex
-├── figures/              ← [그림] 이미지 파일 저장
-├── tables/               ← [표] 복잡한 표를 별도 파일로 (선택)
-├── README.md             ← 빠른 시작 가이드
-└── GUIDE.md              ← 이 파일
+<원고 레포>/
+├── content/                # 연구자료(전사·사례기록·데이터) — 리비전과 무관, 계속 쌓임
+├── notes/                  # md 노트 — 논문 앱 폴더 문서 사본, 참고문헌 맞추기 결과(refs-match.md)
+├── R0/                     # 원고 1차(투고본) — 여기서 컴파일
+│   ├── main.tex            # 메인 문서(제목·저자·문서 클래스)
+│   ├── body.tex            # 본문 전체 — 장은 \section{} 으로 나눔
+│   ├── macros.tex          # 패키지/설정/매크로
+│   ├── config/             # lang-ko.tex(XeLaTeX 한글) · lang-en.tex
+│   ├── figures/ · tables/
+│   └── endnote/references.bib   # 참고문헌 — 논문 앱이 채움
+├── R1/                     # 심사 후 수정본 — R0 을 통째로 복사해 시작, R0 은 그대로 둠
+├── .vscode/settings.json   # XeLaTeX 자동 설정(R 폴더의 main.tex 에서 빌드)
+├── README.md · GUIDE.md
 ```
 
-### 2.2 왜 이렇게 분리하나요?
+**리비전 규칙**
+- 지금 고치는 원고는 **번호가 가장 큰 R 폴더**다. 논문 앱의 references.bib 업데이트도 그 폴더에 쓴다.
+- 투고했으면 그 R 폴더는 더 고치지 않는다. 심사평을 받으면 `R0/` 을 `R1/` 로 복사해 거기서 고친다(심사평·답변서도 `R1/` 에).
+- `content/`·`notes/` 는 복사하지 않는다 — 판과 무관하게 하나만 둔다.
 
-#### 장점 1: 협업이 쉬움
-- 여러 사람이 동시에 다른 섹션 작업 가능
-- Git 같은 버전 관리 도구와 충돌 최소화
-
-#### 장점 2: 저널 전환이 쉬움
-- `main.tex`의 `\documentclass`만 바꾸면 됨
-- 본문(`sections/`)은 전혀 건드릴 필요 없음
-
-#### 장점 3: 유지보수가 쉬움
-- 어디에 무엇이 있는지 명확
-- 특정 섹션만 찾아서 수정 가능
-
-### 2.3 작업 흐름 (일반적인 경우)
+### 2.2 작업 흐름
 
 ```
-1. main.tex 열기 (제목/저자 수정)
-   ↓
-2. sections/00-abstract.tex 작성
-   ↓
-3. sections/01-introduction.tex 작성
-   ↓
-4. sections/03-methods.tex 작성
-   ↓
-5. figures/ 폴더에 그림 추가
-   ↓
-6. sections/에서 \includegraphics로 그림 삽입
-   ↓
-7. EndNote에서 references.bib export
-   ↓
-8. sections/에서 \cite{key} 인용
-   ↓
-9. main.tex 컴파일 → PDF 확인
-   ↓
-10. 저널 정해지면 main.tex documentclass 변경
+1. R0/main.tex 열기 (제목/저자 수정)
+2. R0/body.tex 에 본문 작성 (장은 \section{} 으로)
+3. R0/figures/ 에 그림 추가 → body.tex 에서 \includegraphics
+4. 논문 앱 "references.bib 업데이트" → body.tex 에서 \cite{key}
+5. R0/main.tex 컴파일 → PDF 확인
+6. 투고 → 심사평 받으면 R0/ 을 R1/ 로 복사해 R1 에서 수정
 ```
 
 ---
@@ -347,28 +321,25 @@ VS Code 기본 설정 (사용자가 변경하지 않았다면 기본값):
 ### 4.5 프로젝트 파일 구조
 
 ```
-template/
-├── main.tex                    # 메인 파일 (여기서 컴파일)
-├── macros.tex                  # 패키지 및 매크로 설정
-├── references.bib              # 참고문헌 (EndNote export)
-├── sections/                   # 본문 내용
-│   ├── 00-abstract.tex
-│   ├── 01-introduction.tex
-│   ├── 02-relatedwork.tex
-│   ├── 03-methods.tex
-│   ├── 04-experiments.tex
-│   ├── 05-results.tex
-│   ├── 06-discussion.tex
-│   └── 07-conclusion.tex
-├── figures/                    # 그림 파일
-├── tables/                     # 표 파일 (선택)
-├── .vscode/                    # VS Code 설정
-│   └── settings.json           # 프로젝트별 설정
-├── convert-to-word.bat         # Windows용 Word 변환 스크립트
-├── convert-to-word.sh          # macOS/Linux용 Word 변환 스크립트
-├── README.md                   # 빠른 시작 가이드
-└── GUIDE.md                    # 이 파일
+<원고 레포>/
+├── content/                # 연구자료(전사·사례기록·데이터) — 리비전과 무관, 계속 쌓임
+├── notes/                  # md 노트 — 논문 앱 폴더 문서 사본, 참고문헌 맞추기 결과(refs-match.md)
+├── R0/                     # 원고 1차(투고본) — 여기서 컴파일
+│   ├── main.tex            # 메인 문서(제목·저자·문서 클래스)
+│   ├── body.tex            # 본문 전체 — 장은 \section{} 으로 나눔
+│   ├── macros.tex          # 패키지/설정/매크로
+│   ├── config/             # lang-ko.tex(XeLaTeX 한글) · lang-en.tex
+│   ├── figures/ · tables/
+│   └── endnote/references.bib   # 참고문헌 — 논문 앱이 채움
+├── R1/                     # 심사 후 수정본 — R0 을 통째로 복사해 시작, R0 은 그대로 둠
+├── .vscode/settings.json   # XeLaTeX 자동 설정(R 폴더의 main.tex 에서 빌드)
+├── README.md · GUIDE.md
 ```
+
+**리비전 규칙**
+- 지금 고치는 원고는 **번호가 가장 큰 R 폴더**다. 논문 앱의 references.bib 업데이트도 그 폴더에 쓴다.
+- 투고했으면 그 R 폴더는 더 고치지 않는다. 심사평을 받으면 `R0/` 을 `R1/` 로 복사해 거기서 고친다(심사평·답변서도 `R1/` 에).
+- `content/`·`notes/` 는 복사하지 않는다 — 판과 무관하게 하나만 둔다.
 
 ### 4.6 컴파일 프로세스
 
@@ -529,7 +500,7 @@ EndNote에서 변경사항이 있을 때마다 자동으로 export하도록 설�
 2. 문단마다 [ID] 태그 붙이기
    예: [INT-P1], [INT-P2]
    ↓
-3. LaTeX sections/ 파일에 복사-붙여넣기
+3. LaTeX R0/body.tex 에 복사-붙여넣기
    ↓
 4. LaTeX 코드로 정리 (수식, 인용, 그림 등)
    ↓
@@ -1306,7 +1277,7 @@ Thumbs.db
 #### 커밋 메시지 예시
 
 ```bash
-git add sections/01-introduction.tex
+git add R0/body.tex
 git commit -m "Add problem statement to introduction"
 
 git add figures/overview.pdf
@@ -1322,16 +1293,7 @@ git commit -m "Update system architecture diagram"
    \documentclass[draft]{article}
    ```
 
-2. **특정 섹션만 컴파일**:
-   ```latex
-   % main.tex
-   \includeonly{sections/03-methods}  % 이 섹션만 컴파일
-
-   \begin{document}
-   \include{sections/01-introduction}
-   \include{sections/03-methods}  % 이것만 실제로 컴파일됨
-   \end{document}
-   ```
+2. **본문이 길어지면** 장을 별도 파일로 떼어 `\input{}` 해도 된다(같은 R 폴더 안에).
 
 3. **latexmk 캐싱**: 자동으로 처리됨
 

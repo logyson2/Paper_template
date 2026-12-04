@@ -7,33 +7,25 @@
 ## 📁 폴더 구조
 
 ```
-template/
-├── main.tex                # 메인 문서 (여기서 컴파일)
-├── macros.tex              # 패키지/설정/매크로 모음
-├── config/                 # 언어별 설정 파일
-│   ├── lang-ko.tex         # 한글 설정 (XeLaTeX 필요)
-│   └── lang-en.tex         # 영어 설정 (pdfLaTeX OK)
-├── sections/               # 본문 섹션 파일들
-│   ├── 00-abstract.tex
-│   ├── 01-introduction.tex
-│   ├── 02-relatedwork.tex
-│   ├── 03-methods.tex
-│   ├── 04-experiments.tex
-│   ├── 05-results.tex
-│   ├── 06-discussion.tex
-│   └── 07-conclusion.tex
-├── figures/                # 그림 파일 (.pdf, .png, .jpg)
-├── tables/                 # 표 파일 (필요시 별도 .tex로 분리)
-├── endnote/                # EndNote 라이브러리 및 BibTeX 파일
-│   └── references.bib      # 참고문헌 (EndNote에서 export)
-├── .vscode/                # VS Code 설정
-│   └── settings.json       # XeLaTeX 자동 설정
-├── convert-to-word.bat     # Windows용 Word 변환 스크립트
-├── convert-to-word.sh      # macOS/Linux용 Word 변환 스크립트
-├── README.md               # 이 파일 (빠른 시작)
-├── GUIDE.md                # 상세 사용 설명서
-└── INSTALL-FONTS.md        # 나눔폰트 설치 가이드
+<원고 레포>/
+├── content/                # 연구자료(전사·사례기록·데이터) — 리비전과 무관, 계속 쌓임
+├── notes/                  # md 노트 — 논문 앱 폴더 문서 사본, 참고문헌 맞추기 결과(refs-match.md)
+├── R0/                     # 원고 1차(투고본) — 여기서 컴파일
+│   ├── main.tex            # 메인 문서(제목·저자·문서 클래스)
+│   ├── body.tex            # 본문 전체 — 장은 \section{} 으로 나눔
+│   ├── macros.tex          # 패키지/설정/매크로
+│   ├── config/             # lang-ko.tex(XeLaTeX 한글) · lang-en.tex
+│   ├── figures/ · tables/
+│   └── endnote/references.bib   # 참고문헌 — 논문 앱이 채움
+├── R1/                     # 심사 후 수정본 — R0 을 통째로 복사해 시작, R0 은 그대로 둠
+├── .vscode/settings.json   # XeLaTeX 자동 설정(R 폴더의 main.tex 에서 빌드)
+├── README.md · GUIDE.md
 ```
+
+**리비전 규칙**
+- 지금 고치는 원고는 **번호가 가장 큰 R 폴더**다. 논문 앱의 references.bib 업데이트도 그 폴더에 쓴다.
+- 투고했으면 그 R 폴더는 더 고치지 않는다. 심사평을 받으면 `R0/` 을 `R1/` 로 복사해 거기서 고친다(심사평·답변서도 `R1/` 에).
+- `content/`·`notes/` 는 복사하지 않는다 — 판과 무관하게 하나만 둔다.
 
 ---
 
@@ -99,17 +91,17 @@ sudo apt-get install fonts-nanum  # Ubuntu/Debian
 ```
 
 ### 기본 원칙
-- **본문은 `sections/*.tex` 파일에만 작성**
-- **설정/패키지는 `macros.tex`에만 수정**
-- **`main.tex`는 거의 건드리지 않음**
+- **원고는 번호가 가장 큰 R 폴더(처음엔 `R0/`)에서만 작업**
+- **본문은 `R0/body.tex` 에 작성** (장은 `\section{}`)
+- **설정/패키지는 `R0/macros.tex`에만 수정**
+- **`R0/main.tex`는 거의 건드리지 않음**
 
 ### 권장 작업 순서
 
-1. **제목/저자 수정**: `main.tex`의 `\title`, `\author` 부분
-2. **초록 작성**: `sections/00-abstract.tex`
-3. **서론 작성**: `sections/01-introduction.tex`
-4. **나머지 섹션 작성**: `sections/02-*.tex` 순서대로
-5. **참고문헌 추가**: EndNote에서 `references.bib`로 export
+1. **제목/저자 수정**: `R0/main.tex`의 `\title`, `\author` 부분
+2. **본문 작성**: `R0/body.tex` (초록 → 서론 → … 순서대로)
+3. **참고문헌 추가**: 논문 앱 "references.bib 업데이트" → `R0/endnote/references.bib`
+4. **심사 후 수정**: `R0/` 을 `R1/` 로 복사해 `R1/` 에서 작업 (R0 은 투고본 그대로)
 
 ---
 
@@ -465,9 +457,9 @@ git archive --format=zip HEAD -o "..\새프로젝트명.zip"
 
 ### 복사 후 할 일
 
-1. `main.tex`에서 제목/저자 수정
-2. `macros.tex`에서 언어 설정 확인 (한글/영어)
-3. `sections/*.tex` 파일에 내용 작성 시작
+1. `R0/main.tex`에서 제목/저자 수정
+2. `R0/macros.tex`에서 언어 설정 확인 (한글/영어)
+3. `R0/body.tex`에 내용 작성 시작
 
 ---
 
